@@ -1,0 +1,24 @@
+---
+- name: Configure Web Server (Nginx)
+  hosts: webservers        # Target defined at inventory.ini
+  become: yes              # Allow 'sudo' to install packages
+
+  tasks:
+    - name: 1. Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: 2. Install Nginx package
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: 3. Ensure Nginx is running and enabled at boot
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: 4. Display success message
+      ansible.builtin.debug:
+        msg: "Nginx instalado e rodando com sucesso na EC2!"
