@@ -15,6 +15,6 @@ The main objective is to configure a basic, secure, and functional infrastructur
 
 ## 📋Files
 
-* __/main.tf__ : Create the basic structure
-* __/inventory.tf__ : Use the public IP of the EC2 ( provide by the commando terraform apply && terraform output) and a previous configurated ssh key to acess and proceed to run the orders of __install_nginx.yml__
+* __main.tf__ : Create the basic structure
+* __inventory.tf__ : Use the public IP of the EC2 ( provide by the commando terraform apply && terraform output) and a previous configurated ssh key (Create locally) to acess and proceed to run the orders of __install_nginx.yml__
 * __install_nginx.yml__:  Check apt cache, install Nginx and run web server.   
